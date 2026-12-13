@@ -52,8 +52,9 @@ Run the steps from the `matlab` folder, in this order.
 | 6 | `step6_smi_by_threshold` | SMI with alternative thresholds of inter-brain synchrony, and the number of trials behind the low and the high set | `smi_by_threshold_<signal>.csv`, `trials_per_set_by_threshold_<signal>.csv` |
 | 7 | `step7_smi_graded` | Graded versions of the SMI (bins, and one weight per window) | `smi_graded_<signal>.csv` |
 | 8 | `step8_smi_by_block` | SMI computed separately for the blocks of trials | `smi_by_block_<signal>.csv` |
+| 9 | `step9_intra_brain_difference` | Mean intra-brain difference matrices: coherence of every pair of regions in windows of high minus low inter-brain synchrony of each seed region | `intra_brain_difference_<signal>.csv` |
 
-Steps 2, 4, 6, 7 and 8 each need only the output of step 1. Step 3 reads
+Steps 2, 4, 6, 7, 8 and 9 each need only the output of step 1. Step 3 reads
 the wavelet transforms directly. Step 5 needs the output of step 2 for the
 list of dyads.
 
@@ -70,6 +71,7 @@ figures to `output/figures/`.
 |---|---|
 | `01_smi_against_zero.R` | One-sample t-tests of the SMI against zero per region and role, FDR correction, Hedges g, figures |
 | `07_smi_by_block.R` | Paired comparison of the SMI between the two blocks, repeated-measures ANOVA, figure |
+| `08_intra_brain_difference.R` | Figure of the mean intra-brain difference matrices, parents and children |
 
 ## Folders
 
