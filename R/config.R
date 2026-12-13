@@ -19,6 +19,20 @@ role_labels  <- c(parent = "Parents", child = "Children")
 # Signal of the sensitivity analyses (MATLAB steps 6 to 8).
 sensitivity_signal <- "HbO"
 
+# Quantile levels of the SMI (as in config/smi_config.m).
+smi_q_low  <- 0.33
+smi_q_high <- 0.66
+
+# Versions of the graded SMI (MATLAB step 7) in the order of the rows of
+# the heat maps, from the top, with their labels.
+graded_version_labels <- c(dichotomous = "Dichotomous", bins_5 = "5 bins", bins_7 = "7 bins",
+                           bins_10 = "10 bins", bins_20 = "20 bins",
+                           continuous = "1 window per bin")
+
+# Thresholds shown in the figure of the trials behind each set, as the
+# percentage of the windows of a dyad in each set.
+trials_figure_percents <- seq(20, 50, by = 5)
+
 # Blocks of trials (MATLAB step 8), in the order in which they were run.
 # The difference between blocks is the second minus the first.
 blocks <- c("spontaneous", "intentional")

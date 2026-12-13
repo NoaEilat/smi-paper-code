@@ -13,7 +13,7 @@ being added.
 - MATLAB (written and run with R2024b), with the Statistics and Machine
   Learning Toolbox.
 - R, for the statistical tests and the figures, with the packages dplyr,
-  tidyr, ggplot2, rstatix, MBESS, effsize and afex.
+  tidyr, ggplot2, rstatix, MBESS, effsize, afex, patchwork and scales.
 
 ## Input data
 
@@ -70,6 +70,8 @@ figures to `output/figures/`.
 | Script | What it does |
 |---|---|
 | `01_smi_against_zero.R` | One-sample t-tests of the SMI against zero per region and role, FDR correction, Hedges g, figures |
+| `05_smi_by_threshold.R` | Tests of the SMI against zero at every pair of thresholds, heat maps, and the trials behind the low and the high set |
+| `06_smi_graded.R` | Tests of the graded versions of the SMI, heat maps, and the agreement of the continuous version with the SMI across dyads |
 | `07_smi_by_block.R` | Paired comparison of the SMI between the two blocks, repeated-measures ANOVA, figure |
 | `08_intra_brain_difference.R` | Figure of the mean intra-brain difference matrices, parents and children |
 
