@@ -1,0 +1,51 @@
+# Paths and settings shared by the R scripts.
+#
+# Run the scripts from this folder (the working directory is the R folder),
+# after the MATLAB steps have written their tables to the output folder.
+
+# Folder with the tables written by the MATLAB steps. Change this line if
+# the MATLAB output folder was moved in config/local_paths.m.
+output_dir  <- file.path("..", "output")
+stats_dir   <- file.path(output_dir, "stats")
+figures_dir <- file.path(output_dir, "figures")
+
+signals   <- c("HbO", "HbR")
+roles     <- c("parent", "child")
+roi_order <- c("lDLPFC", "lIFG", "lIPL", "mPFC", "rIPL", "rIFG", "rDLPFC")
+
+role_colours <- c(parent = "#6E00B3", child = "#33B3A6")
+role_labels  <- c(parent = "Parents", child = "Children")
+
+# Signal of the sensitivity analyses (MATLAB steps 6 to 8).
+sensitivity_signal <- "HbO"
+
+# Blocks of trials (MATLAB step 8), in the order in which they were run.
+# The difference between blocks is the second minus the first.
+blocks <- c("spontaneous", "intentional")
+
+# A colour mixed with white (weight between 0 and 1): a lighter tint.
+lighter <- function(colour, weight) {
+  a <- grDevices::col2rgb(colour)[, 1]
+  grDevices::rgb(t(round(a * (1 - weight) + 255 * weight)), maxColorValue = 255)
+}
+
+for (d in c(stats_dir, figures_dir)) {
+  if (!dir.exists(d)) dir.create(d, recursive = TRUE)
+}
+
+# Read a table written by a MATLAB step.
+read_output <- function(file_name) {
+  path <- file.path(output_dir, file_name)
+  if (!file.exists(path)) {
+    stop("File not found: ", path, ". Run the MATLAB step that writes it first.")
+  }
+  read.csv(path, stringsAsFactors = FALSE)
+}
+
+# Save a figure as PNG and PDF.
+save_figure <- function(plot, name, width, height) {
+  ggplot2::ggsave(file.path(figures_dir, paste0(name, ".png")), plot,
+                  width = width, height = height, dpi = 300)
+  ggplot2::ggsave(file.path(figures_dir, paste0(name, ".pdf")), plot,
+                  width = width, height = height)
+}

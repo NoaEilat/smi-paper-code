@@ -1,0 +1,18 @@
+# Machine-specific paths
+config/local_paths.m
+
+# Output of the analysis steps
+output/
+
+# Data
+data/
+
+# MATLAB and R working files
+*.asv
+*.m~
+.Rhistory
+.RData
+Rplots.pdf
+
+# macOS
+.DS_Store
