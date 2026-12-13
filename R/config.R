@@ -16,6 +16,15 @@ roi_order <- c("lDLPFC", "lIFG", "lIPL", "mPFC", "rIPL", "rIFG", "rDLPFC")
 role_colours <- c(parent = "#6E00B3", child = "#33B3A6")
 role_labels  <- c(parent = "Parents", child = "Children")
 
+# Behavioral measures (MATLAB step 5) and their names in the figures.
+behavior_measures <- c(mean_directional_alignment = "Mean Directional Alignment",
+                       alignment_stability = "Alignment Stability")
+
+# Bootstrap of the regression coefficients: number of resamples and seed of
+# the random numbers.
+bootstrap_n_resamples <- 1000
+bootstrap_seed        <- 20261203
+
 # Signal of the sensitivity analyses (MATLAB steps 6 to 8).
 sensitivity_signal <- "HbO"
 
