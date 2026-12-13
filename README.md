@@ -13,7 +13,8 @@ being added.
 - MATLAB (written and run with R2024b), with the Statistics and Machine
   Learning Toolbox.
 - R, for the statistical tests and the figures, with the packages dplyr,
-  tidyr, ggplot2, rstatix, MBESS, effsize, afex, patchwork and scales.
+  tidyr, ggplot2, rstatix, MBESS, effsize, afex, patchwork, scales and
+  ggpubr.
 
 ## Input data
 
@@ -63,7 +64,8 @@ parallel; without it the shifts run one after the other.
 
 ## Statistics and figures (R)
 
-Run the R scripts from the `R` folder, after the MATLAB steps. They read
+Run the R scripts from the `R` folder, after the MATLAB steps, in the order
+of their numbers (`03_specificity.R` reads the table of `01_smi_against_zero.R`). They read
 the tables in `output/` and write their tables to `output/stats/` and their
 figures to `output/figures/`.
 
@@ -71,6 +73,7 @@ figures to `output/figures/`.
 |---|---|
 | `01_smi_against_zero.R` | One-sample t-tests of the SMI against zero per region and role, FDR correction, Hedges g, figures |
 | `02_smi_shuffle.R` | Test of the SMI against its null under circular time shifts: p-values with FDR correction, null distributions with the observed means, and the figure of uncorrected against corrected p-values |
+| `03_specificity.R` | Specificity analysis for the seeds with a significant SMI: repeated-measures ANOVA over the target regions, tests against zero, contrasts of the seed region against the other regions, figure |
 | `05_smi_by_threshold.R` | Tests of the SMI against zero at every pair of thresholds, heat maps, and the trials behind the low and the high set |
 | `06_smi_graded.R` | Tests of the graded versions of the SMI, heat maps, and the agreement of the continuous version with the SMI across dyads |
 | `07_smi_by_block.R` | Paired comparison of the SMI between the two blocks, repeated-measures ANOVA, figure |
