@@ -91,3 +91,9 @@ figures to `output/figures/`.
 - `R/`: one script per analysis, and the functions they call in
   `R/functions/`.
 - `output/`: created by the steps; not tracked by git.
+
+## License
+
+The code is released under the MIT License (see `LICENSE`), copyright SANS
+Lab, University of Haifa. `matlab/functions/third_party/smoothwavelet.m` is
+by Aslak Grinsted and carries its own MIT License notice.
