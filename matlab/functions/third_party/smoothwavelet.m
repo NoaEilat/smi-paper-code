@@ -34,7 +34,6 @@ function swave=smoothwavelet(wave,dt,period,dj,scale)
 %---------------------------------------------------------------------------
 
 
-% TODO: take mother argument
 %
 
 
@@ -81,7 +80,6 @@ end
 %scale smoothing (boxcar with width of .6)
 
 %
-% TODO: optimize. Because this is done many times in the monte carlo run.
 %
 
 
